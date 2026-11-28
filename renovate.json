@@ -4,6 +4,12 @@
     {
       "matchDepTypes": ["action"],
       "automerge": true
+    },
+    {
+      "description": "Homebridge uses date-based tags (YYYY-MM-DD); ignore alpha/beta tags",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["homebridge/homebridge"],
+      "versioning": "regex:^(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})$"
     }
   ]
 }

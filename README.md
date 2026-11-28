@@ -63,6 +63,16 @@ And set the environment variables as needed.
 
 DISCLAIMER: Duplicati dropped support for the architecture `linux/arm/v7` because managing the underlying libraries and dependencies in this architecture was too complex. If running on a Raspberry Pi, make sure it's running a 64-bit OS.
 
+### Homebridge
+
+**URL**: <https://homebridge.io>
+
+**Why:** I'm the maintainer of a Homebridge plugin ([homebridge-xiaomi-roborock-vacuum](https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum)). Even though I don't really need Homebridge anymore, running it myself lets me experience the plugin first-hand: what works, what doesn't, and hopefully spot bugs before other users do.
+
+**Installation:** Once running, open the UI at `http://your-host:8581/` to create the admin user, install plugins and pair the bridge with HomeKit.
+
+To keep an existing HomeKit pairing, stop the container and restore `./data/homebridge` from the Duplicati backup before the first start (`config.json`, `persist/` and `accessories/` hold the bridge identity and pairings). The official image installs plugins from `./data/homebridge/package.json`, so plugins that were baked into a previous image need reinstalling from the UI.
+
 ### AdGuard Home
 
 **URL**: <https://github.com/AdguardTeam/AdGuardHome>
