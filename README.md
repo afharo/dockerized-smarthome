@@ -67,7 +67,7 @@ DISCLAIMER: Duplicati dropped support for the architecture `linux/arm/v7` becaus
 
 **URL**: <https://homebridge.io>
 
-**Why:** As a HomeKit user, there are devices that would make a great addition to my automations, but they are not officially supported by this platform. Home Assistant cannot fully replace it for me.
+**Why:** I'm the maintainer of a Homebridge plugin ([homebridge-xiaomi-roborock-vacuum](https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum)). Even though I don't really need Homebridge anymore, running it myself lets me experience the plugin first-hand: what works, what doesn't, and hopefully spot bugs before other users do.
 
 **Installation:** Once running, open the UI at `http://your-host:8581/` to create the admin user, install plugins and pair the bridge with HomeKit.
 
