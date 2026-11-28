@@ -63,6 +63,16 @@ And set the environment variables as needed.
 
 DISCLAIMER: Duplicati dropped support for the architecture `linux/arm/v7` because managing the underlying libraries and dependencies in this architecture was too complex. If running on a Raspberry Pi, make sure it's running a 64-bit OS.
 
+### Homebridge
+
+**URL**: <https://homebridge.io>
+
+**Why:** As a HomeKit user, there are devices that would make a great addition to my automations, but they are not officially supported by this platform. Home Assistant cannot fully replace it for me.
+
+**Installation:** Once running, open the UI at `http://your-host:8581/` to create the admin user, install plugins and pair the bridge with HomeKit.
+
+To keep an existing HomeKit pairing, stop the container and restore `./data/homebridge` from the Duplicati backup before the first start (`config.json`, `persist/` and `accessories/` hold the bridge identity and pairings). The official image installs plugins from `./data/homebridge/package.json`, so plugins that were baked into a previous image need reinstalling from the UI.
+
 ### AdGuard Home
 
 **URL**: <https://github.com/AdguardTeam/AdGuardHome>

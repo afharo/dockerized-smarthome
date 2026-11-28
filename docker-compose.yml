@@ -15,6 +15,22 @@ services:
         max-size: "10mb"
         max-file: "1"
 
+  homebridge:
+    container_name: homebridge
+    restart: unless-stopped
+    image: homebridge/homebridge:2026-11-15
+    network_mode: host                                   # Required for HomeKit mDNS discovery
+    stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - ./data/homebridge:/homebridge                    # config.json, pairings, plugins (UI on :8581)
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"
+
   mqtt:
     container_name: mqtt
     restart: unless-stopped
