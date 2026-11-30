@@ -1,9 +1,18 @@
 {
   "extends": ["config:recommended"],
+  "labels": ["dependencies"],
   "packageRules": [
     {
+      "description": "Auto-merge GitHub Actions updates (squash). The repo has no CI, so don't wait for status checks that never come",
       "matchDepTypes": ["action"],
-      "automerge": true
+      "automerge": true,
+      "automergeStrategy": "squash",
+      "ignoreTests": true
+    },
+    {
+      "description": "Docker images are reviewed and merged manually",
+      "matchDatasources": ["docker"],
+      "automerge": false
     },
     {
       "description": "Homebridge uses date-based tags (YYYY-MM-DD); ignore alpha/beta tags",
