@@ -235,7 +235,7 @@ services:
 
   # Cloudflare Tunnel
   cloudflare-tunnel:
-    image: cloudflare/cloudflared:2026.11.2
+    image: cloudflare/cloudflared:2026.12.0
     container_name: cloudflare-tunnel
     command: tunnel --no-autoupdate run # Command to start the Cloudflare tunnel
     env_file:
