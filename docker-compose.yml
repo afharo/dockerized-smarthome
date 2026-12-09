@@ -18,7 +18,7 @@ services:
   homebridge:
     container_name: homebridge
     restart: unless-stopped
-    image: homebridge/homebridge:2026-11-30
+    image: homebridge/homebridge:2026-12-03
     network_mode: host                                   # Required for HomeKit mDNS discovery
     stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
     environment:
