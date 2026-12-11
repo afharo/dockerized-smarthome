@@ -18,7 +18,7 @@ services:
   homebridge:
     container_name: homebridge
     restart: unless-stopped
-    image: homebridge/homebridge:2026-12-03
+    image: homebridge/homebridge:2026-12-11
     profiles:
       - migrated                                         # Moved to the NAS: not started by `docker compose up`
     network_mode: host                                   # Required for HomeKit mDNS discovery
