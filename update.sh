@@ -48,6 +48,13 @@ if [ "$should_pull" = true ]; then
   docker compose pull
 fi
 
+# Services tagged with the "migrated" profile run on the NAS now: stop and remove their containers here
+migrated=$(comm -13 <(docker compose config --services | sort) <(docker compose --profile migrated config --services | sort))
+if [ -n "$migrated" ]; then
+  echo "Removing migrated services:" $migrated
+  docker compose --profile migrated rm -sf $migrated
+fi
+
 echo "Launching updated services"
 docker compose up -d
 
