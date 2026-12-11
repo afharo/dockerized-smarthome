@@ -6,6 +6,8 @@ This repo is essentially listing all the services I want to run in my smart-home
 
 Listing all the services included so far in the [docker-compose](./docker-compose.yml), a small note of why/what I'm going to use it for, and some installation notes in case any further step is needed.
 
+I'm migrating these services to a NAS, one at a time. A migrated service stays listed here, but it's tagged with the `migrated` profile in the [docker-compose](./docker-compose.yml), so `docker compose up` no longer starts it, and [`update.sh`](./update.sh) stops and removes its container. To run one here again, remove the profile or run it explicitly (for example, `docker compose up homebridge -d`).
+
 ### Zigbee2MQTT
 
 **URL:** <https://www.zigbee2mqtt.io/>
@@ -66,6 +68,8 @@ DISCLAIMER: Duplicati dropped support for the architecture `linux/arm/v7` becaus
 ### Homebridge
 
 **URL**: <https://homebridge.io>
+
+**Status:** migrated to the NAS (`migrated` profile).
 
 **Why:** I'm the maintainer of a Homebridge plugin ([homebridge-xiaomi-roborock-vacuum](https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum)). Even though I don't really need Homebridge anymore, running it myself lets me experience the plugin first-hand: what works, what doesn't, and hopefully spot bugs before other users do.
 
