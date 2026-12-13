@@ -93,6 +93,8 @@ For remote access, I need to use 2 additional services: a Dynamic DNS and a VPN.
 
 **URL:** <https://www.duckdns.org>
 
+**Status:** migrated to the NAS (`migrated` profile).
+
 **Why:** We need a service that allows us to have a domain that points to our public IP. Typically, the public IP in our router is not static and rotates from time to time. This service would make sure we can point to a static DNS that translates to the current public IP.
 
 **Installation:** Copy the [duckdns.base.env](./data/duckdns/duckdns.base.env) to `./data/duckdns/duckdns.env`

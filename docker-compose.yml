@@ -186,6 +186,8 @@ services:
     # Using `latest` because it doesn't follow semantic versioning
     image: linuxserver/duckdns:latest
     container_name: duckdns
+    profiles:
+      - migrated                                         # Moved to the NAS: not started by `docker compose up`
     env_file:
       - ./data/duckdns/duckdns.env
     environment:
