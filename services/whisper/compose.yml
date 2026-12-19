@@ -1,0 +1,18 @@
+services:
+  whisper:
+    container_name: whisper
+    restart: unless-stopped
+    image: "rhasspy/wyoming-whisper:3.13.0"
+    command: --model guillaumekln/faster-whisper-medium --compute-type int8 --language es
+    stop_grace_period: 60s
+    volumes:
+      - ${DATA_DIR:?}/whisper:/data                      # Downloaded models
+    environment:
+      - TZ=Europe/Madrid
+    ports:
+      - "10300:10300"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"

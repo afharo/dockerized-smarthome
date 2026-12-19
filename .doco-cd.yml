@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+# Deploys every folder in `services/` to the NAS, as a Compose project named after the folder
+working_dir: services
+env_files:
+  - /config/nas.env                                      # Lives only on the NAS (see services/README.md)
+auto_discovery:
+  enabled: true
+  depth: 1
+  delete: true                                           # Deleting a folder removes its containers (the files in DATA_DIR are kept)

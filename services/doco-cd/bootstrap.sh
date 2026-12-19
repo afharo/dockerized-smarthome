@@ -1,0 +1,26 @@
+#! /bin/sh
+# Creates the doco-cd container on the NAS. Run it once; from then on, doco-cd updates itself from this repo.
+# Usage: ./bootstrap.sh /absolute/path/to/data-dir
+
+set -eu
+
+DATA_DIR="${1:?Usage: $0 /absolute/path/to/data-dir}"
+HERE=$(cd "$(dirname "$0")" && pwd -P)
+IMAGE=$(sed -n 's/^ *image: *//p' "$HERE/compose.yml")
+
+if ! grep -qx "DATA_DIR=$DATA_DIR" "$DATA_DIR/doco-cd/nas.env"; then
+  echo "$DATA_DIR/doco-cd/nas.env must exist and contain DATA_DIR=$DATA_DIR" >&2
+  exit 1
+fi
+
+docker volume create doco-cd_data > /dev/null
+
+docker run --rm \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v doco-cd_data:/data \
+  -v "$DATA_DIR/doco-cd:/config:ro" \
+  -e TZ=Europe/Madrid \
+  -e SELF_UPDATE_ENABLED=true \
+  -e POLL_CONFIG="- url: https://github.com/afharo/dockerized-smarthome.git
+  reference: main" \
+  "$IMAGE" apply-self --bootstrap
