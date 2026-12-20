@@ -13,7 +13,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - data:/data                                       # Copies of this repo
-      - ${DATA_DIR:?}/doco-cd:/config:ro                 # nas.env
+      - ${DATA_DIR:?}/doco-cd:/config:ro                 # host.env
     healthcheck:                                         # Runs the image's built-in check. A new version is only kept if it passes
       start_period: 15s
       interval: 30s

@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
-# Deploys every folder in `services/` to the NAS, as a Compose project named after the folder
+# Deploys every folder in `services/` to the server, as a Compose project named after the folder
 working_dir: services
 env_files:
-  - /config/nas.env                                      # Lives only on the NAS (see services/README.md)
+  - /config/host.env                                     # Lives only on the server (see services/README.md)
 auto_discovery:
   enabled: true
   depth: 1

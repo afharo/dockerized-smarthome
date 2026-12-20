@@ -1,5 +1,5 @@
 #! /bin/sh
-# Creates the doco-cd container on the NAS. Run it once; from then on, doco-cd updates itself from this repo.
+# Creates the doco-cd container on the server. Run it once; from then on, doco-cd updates itself from this repo.
 # Usage: ./bootstrap.sh /absolute/path/to/data-dir
 
 set -eu
@@ -8,8 +8,8 @@ DATA_DIR="${1:?Usage: $0 /absolute/path/to/data-dir}"
 HERE=$(cd "$(dirname "$0")" && pwd -P)
 IMAGE=$(sed -n 's/^ *image: *//p' "$HERE/compose.yml")
 
-if ! grep -qx "DATA_DIR=$DATA_DIR" "$DATA_DIR/doco-cd/nas.env"; then
-  echo "$DATA_DIR/doco-cd/nas.env must exist and contain DATA_DIR=$DATA_DIR" >&2
+if ! grep -qx "DATA_DIR=$DATA_DIR" "$DATA_DIR/doco-cd/host.env"; then
+  echo "$DATA_DIR/doco-cd/host.env must exist and contain DATA_DIR=$DATA_DIR" >&2
   exit 1
 fi
 
