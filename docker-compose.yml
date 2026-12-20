@@ -147,6 +147,8 @@ services:
     container_name: piper
     restart: unless-stopped
     image: "rhasspy/wyoming-piper:2.5.7"
+    profiles:
+      - migrated                                         # Moved to the new homeserver: not started by `docker compose up`
     command: --voice es_ES-carlfm-x_low
     stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
     volumes:
