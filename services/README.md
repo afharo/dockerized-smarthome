@@ -25,3 +25,20 @@
    ```
 
 It deploys everything in this folder and exits, leaving doco-cd running. If doco-cd ever breaks beyond repair, remove its container and run the script again: the other services keep running.
+
+## Backups
+
+[Backrest](https://github.com/garethgeorge/backrest) backs up everything in `DATA_DIR` to `BACKUPS_DIR`, a folder outside the SSD that's then mirrored to the cloud. Both paths are set in `host.env`. Its settings live in its own UI (`http://server:9898`), so to set it up from scratch:
+
+1. Create the admin user. Until then, anyone in the network can use the UI.
+2. Add a repository in `/backups/<name>`, with a generated password. **Keep the password somewhere else too**: without it, the backups can't be opened.
+3. Add a daily plan for `/userdata`, excluding what the services download again by themselves:
+
+   ```
+   node_modules
+   /userdata/whisper/data
+   /userdata/backrest/cache
+   /userdata/backrest/restore
+   ```
+
+Live data is mounted as read-only. To restore something, send it to `/restore`, stop the service, and copy the files from `<DATA_DIR>/backrest/restore` to their place.
