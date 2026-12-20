@@ -3,14 +3,18 @@ services:
     container_name: whisper
     restart: unless-stopped
     image: "rhasspy/wyoming-whisper:3.13.0"
-    command: --model guillaumekln/faster-whisper-medium --compute-type int8 --language es
+    # Without --model, it picks the best one for the language. For Spanish, that's Fluid Speech Pro (Parakeet TDT 0.6B v3, int8):
+    # much faster on CPU than Whisper medium, and it uses less memory. To go back to Whisper medium:
+    #   --model guillaumekln/faster-whisper-medium --compute-type int8 --language es
+    command: --language es
     stop_grace_period: 60s
     volumes:
-      - ${DATA_DIR:?}/whisper:/data                      # Downloaded models
+      - ${DATA_DIR:?}/whisper/data:/data                 # Downloaded models
     environment:
       - TZ=Europe/Madrid
     ports:
       - "10300:10300"
+    mem_limit: 3g                                        # Fluid Speech Pro uses ~1 GB
     logging:
       driver: json-file
       options:
