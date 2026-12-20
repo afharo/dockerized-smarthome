@@ -76,10 +76,10 @@ services:
       - /data/compartida
       - --prune-orphans
     volumes:
-      - ${ICLOUD_DIR:?}/icloud-${ICLOUD_4_NAME:?}:/data/${ICLOUD_4_NAME:?}
-      - ${ICLOUD_DIR:?}/icloud-${ICLOUD_3_NAME:?}:/data/${ICLOUD_3_NAME:?}
       - ${ICLOUD_DIR:?}/icloud-${ICLOUD_1_NAME:?}:/data/${ICLOUD_1_NAME:?}
       - ${ICLOUD_DIR:?}/icloud-${ICLOUD_2_NAME:?}:/data/${ICLOUD_2_NAME:?}
+      - ${ICLOUD_DIR:?}/icloud-${ICLOUD_3_NAME:?}:/data/${ICLOUD_3_NAME:?}
+      - ${ICLOUD_DIR:?}/icloud-${ICLOUD_4_NAME:?}:/data/${ICLOUD_4_NAME:?}
       - ${ICLOUD_DIR:?}/icloud-compartida:/data/compartida
       - ${DATA_DIR:?}/icloudpd/config:/config                # Sign-in sessions
     mem_limit: 1g
