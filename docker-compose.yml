@@ -126,6 +126,8 @@ services:
     container_name: whisper
     restart: unless-stopped
     image: "rhasspy/wyoming-whisper:3.13.0"
+    profiles:
+      - migrated                                         # Moved to the new homeserver: not started by `docker compose up`
     command: --model guillaumekln/faster-whisper-medium --compute-type int8 --language es
     stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
     volumes:
@@ -181,28 +183,6 @@ services:
   ##############################################################
   # REMOTE ACCESS                                              #
   ##############################################################
-  # Dynamic DNS
-  duckdns:
-    # Using `latest` because it doesn't follow semantic versioning
-    image: linuxserver/duckdns:latest
-    container_name: duckdns
-    profiles:
-      - migrated                                         # Moved to the new homeserver: not started by `docker compose up`
-    env_file:
-      - ./data/duckdns/duckdns.env
-    environment:
-      - PUID=1000 #optional
-      - PGID=1000 #optional
-      - TZ=Europe/Madrid #optional
-      - LOG_FILE=false #optional
-    volumes:
-      - ./data/duckdns/config:/config #optional
-    restart: unless-stopped
-    logging:
-      driver: json-file
-      options:
-        max-size: "10mb"
-        max-file: "1"
   # VPN
   wireguard:
     image: linuxserver/wireguard:1.0.20260223

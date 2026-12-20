@@ -93,19 +93,9 @@ For remote access, I need to use 2 additional services: a Dynamic DNS and a VPN.
 
 **URL:** <https://www.duckdns.org>
 
-**Status:** migrated to the new homeserver (`migrated` profile).
-
 **Why:** We need a service that allows us to have a domain that points to our public IP. Typically, the public IP in our router is not static and rotates from time to time. This service would make sure we can point to a static DNS that translates to the current public IP.
 
-**Installation:** Copy the [duckdns.base.env](./data/duckdns/duckdns.base.env) to `./data/duckdns/duckdns.env`
-
-```bash
-cp ./data/duckdns/duckdns.base.env ./data/duckdns/duckdns.env
-```
-
-And set the environment variables as needed. Documentation on the settings of this service can be found in the official README: <https://hub.docker.com/r/linuxserver/duckdns>
-
-Typically, it's just defining the subdomain that was created in the website, and the token retrieved from the website.
+The new homeserver keeps it updated natively, so there's no container for it in this repo.
 
 #### VPN: WireGuard
 
