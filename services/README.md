@@ -41,4 +41,4 @@ It deploys everything in this folder and exits, leaving doco-cd running. If doco
    /userdata/backrest/restore
    ```
 
-Live data is mounted as read-only. To restore something, send it to `/restore`, stop the service, and copy the files from `<DATA_DIR>/backrest/restore` to their place.
+Live data is mounted as read-only. To restore something, send it to a new folder in `/restore` (for example, `/restore/homebridge`; Backrest refuses folders that already exist). Then stop the service, and copy the files from `<DATA_DIR>/backrest/restore` to their place.

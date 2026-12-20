@@ -1,0 +1,19 @@
+services:
+  piper:
+    container_name: piper
+    restart: unless-stopped
+    image: "rhasspy/wyoming-piper:2.5.7"
+    command: --voice es_ES-carlfm-x_low
+    stop_grace_period: 60s
+    volumes:
+      - ${DATA_DIR:?}/piper/data:/data                   # Downloaded voices
+    environment:
+      - TZ=Europe/Madrid
+    ports:
+      - "10200:10200"
+    mem_limit: 512m                                      # It uses ~120 MB
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"
