@@ -1,0 +1,90 @@
+services:
+  icloudpd:
+    container_name: icloudpd
+    restart: unless-stopped
+    # Read the release notes before updating: some versions change which photos --auto-delete and --prune-orphans remove
+    image: icloudpd/icloudpd:1.36.2
+    user: "1000:10"
+    environment:
+      - TZ=Europe/Madrid
+    ports:
+      - "9091:8080"                                      # Web UI to enter passwords and 2FA codes. LAN only
+    # The ICLOUD_* and SMTP_* variables are set in host.env. ICLOUD_<n>_NAME is the suffix of the folder of that library
+    command:
+      - icloudpd
+      # Shared defaults
+      - --cookie-directory
+      - /config
+      - --password-provider
+      - webui
+      - --mfa-provider
+      - webui
+      - --file-match-policy
+      - name-id7
+      - --live-photo-mov-filename-policy
+      - original
+      - --folder-structure
+      - "{:%Y/%m}"
+      - --watch-with-interval
+      - "21600"
+      - --log-level
+      - info
+      - --smtp-username
+      - ${SMTP_USER:?}
+      - --smtp-password
+      - ${SMTP_PASSWORD:?}
+      # Personal library 1
+      - --username
+      - ${ICLOUD_1_USERNAME:?}
+      - --notification-email
+      - ${ICLOUD_1_NOTIFY:?}
+      - --directory
+      - /data/${ICLOUD_1_NAME:?}
+      - --auto-delete
+      # Personal library 2
+      - --username
+      - ${ICLOUD_2_USERNAME:?}
+      - --notification-email
+      - ${ICLOUD_2_NOTIFY:?}
+      - --directory
+      - /data/${ICLOUD_2_NAME:?}
+      - --auto-delete
+      # Personal library 3
+      - --username
+      - ${ICLOUD_3_USERNAME:?}
+      - --notification-email
+      - ${ICLOUD_3_NOTIFY:?}
+      - --directory
+      - /data/${ICLOUD_3_NAME:?}
+      - --auto-delete
+      # Personal library 4
+      - --username
+      - ${ICLOUD_4_USERNAME:?}
+      - --notification-email
+      - ${ICLOUD_4_NOTIFY:?}
+      - --directory
+      - /data/${ICLOUD_4_NAME:?}
+      - --auto-delete
+      # Shared library
+      - --username
+      - ${ICLOUD_4_USERNAME:?}
+      - --notification-email
+      - ${ICLOUD_4_NOTIFY:?}
+      - --library
+      - ${ICLOUD_SHARED_LIBRARY:?}
+      - --directory
+      - /data/compartida
+      - --prune-orphans
+    volumes:
+      - ${ICLOUD_DIR:?}/icloud-${ICLOUD_4_NAME:?}:/data/${ICLOUD_4_NAME:?}
+      - ${ICLOUD_DIR:?}/icloud-${ICLOUD_3_NAME:?}:/data/${ICLOUD_3_NAME:?}
+      - ${ICLOUD_DIR:?}/icloud-${ICLOUD_1_NAME:?}:/data/${ICLOUD_1_NAME:?}
+      - ${ICLOUD_DIR:?}/icloud-${ICLOUD_2_NAME:?}:/data/${ICLOUD_2_NAME:?}
+      - ${ICLOUD_DIR:?}/icloud-compartida:/data/compartida
+      - ${DATA_DIR:?}/icloudpd/config:/config                # Sign-in sessions
+    mem_limit: 1g
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"
