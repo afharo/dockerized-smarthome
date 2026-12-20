@@ -6,7 +6,7 @@ This repo is essentially listing all the services I want to run in my smart-home
 
 Listing all the services included so far in the [docker-compose](./docker-compose.yml), a small note of why/what I'm going to use it for, and some installation notes in case any further step is needed.
 
-I'm migrating these services to a new homeserver, one at a time. Once migrated, a service moves from here to [`services/`](./services/README.md), and [`update.sh`](./update.sh) removes its container from this server.
+I'm migrating these services to a new homeserver, one at a time. The [docker-compose](./docker-compose.yml) has the ones still running on the old server, and [`services/`](./services/README.md) the ones already on the new one. When a service is removed from the docker-compose, [`update.sh`](./update.sh) removes its container from the old server.
 
 ### Zigbee2MQTT
 

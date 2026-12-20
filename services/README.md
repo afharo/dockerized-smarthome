@@ -4,12 +4,14 @@
 
 ## Services
 
-- **[Backrest](https://github.com/garethgeorge/backrest)**: backs up the data of all the other services (see [Backups](#backups)).
-- **[doco-cd](https://doco.cd)**: deploys everything in this folder, including itself.
-- **[Homebridge](https://homebridge.io)**: I maintain a Homebridge plugin ([homebridge-xiaomi-roborock-vacuum](https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum)). Even though I don't really need Homebridge anymore, running it myself lets me experience the plugin first-hand, and hopefully spot bugs before other users do. Its UI is in `http://server:8581`.
-- **[icloudpd](https://github.com/icloud-photos-downloader/icloud_photos_downloader)**: keeps a local copy of our iCloud photos. If a session expires, its UI in `http://server:9091` asks for the password and the 2FA code.
-- **[Piper](https://github.com/rhasspy/wyoming-piper)**: text-to-speech for Home Assistant's voice assistant.
-- **[Whisper](https://github.com/rhasspy/wyoming-faster-whisper)**: speech-to-text for Home Assistant's voice assistant.
+| Name | Description | URL |
+|------|-------------|-----|
+| Backrest | Backs up the data of all the other services (see [Backups](#backups)). | <https://github.com/garethgeorge/backrest> |
+| doco-cd | Deploys everything in this folder, including itself. | <https://doco.cd> |
+| Homebridge | I maintain [a Homebridge plugin](https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum). Even though I don't really need Homebridge anymore, running it myself lets me experience the plugin first-hand, and hopefully spot bugs before other users do. UI in port 8581. | <https://homebridge.io> |
+| icloudpd | Keeps a local copy of our iCloud photos. If a session expires, its UI in port 9091 asks for the password and the 2FA code. | <https://github.com/icloud-photos-downloader/icloud_photos_downloader> |
+| Piper | Text-to-speech for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-piper> |
+| Whisper | Speech-to-text for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-faster-whisper> |
 
 ## Rules
 
