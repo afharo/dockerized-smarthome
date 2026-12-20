@@ -1,0 +1,33 @@
+services:
+  backrest:
+    container_name: backrest
+    hostname: backrest                                   # Fixed, as restic uses it to find the previous backup
+    restart: unless-stopped
+    image: ghcr.io/garethgeorge/backrest:v1.15.1
+    stop_grace_period: 60s                               # Let a running backup stop cleanly
+    environment:
+      - TZ=Europe/Madrid
+      - BACKREST_DATA=/data
+      - BACKREST_CONFIG=/config/config.json
+      - XDG_CACHE_HOME=/cache
+    volumes:
+      - ${DATA_DIR:?}/backrest/data:/data                # History
+      - ${DATA_DIR:?}/backrest/config:/config            # Settings, including the password of the backups
+      - ${DATA_DIR:?}/backrest/cache:/cache
+      - ${DATA_DIR:?}/backrest/restore:/restore          # Where to restore files to
+      - ${DATA_DIR:?}:/userdata:ro                       # What to back up. Read-only, so it can't change live data
+      - ${BACKUPS_DIR:?}:/backups                        # Where to store the backups
+    ports:
+      - "9898:9898"                                      # UI. LAN only
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9898/readyz > /dev/null || exit 1"]
+      interval: 60s
+      timeout: 15s
+      retries: 5
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"
