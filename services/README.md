@@ -2,6 +2,17 @@
 
 [doco-cd](https://doco.cd) runs on the server, checks `main` every 5 minutes and deploys each folder here as a Compose project. Merging a PR is all it takes to update, add or remove a service.
 
+## Services
+
+| Name | Description | URL |
+|------|-------------|-----|
+| Backrest | Backs up the data of all the other services (see [Backups](#backups)). | <https://github.com/garethgeorge/backrest> |
+| doco-cd | Deploys everything in this folder, including itself. | <https://doco.cd> |
+| Homebridge | I maintain [a Homebridge plugin](https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum). Even though I don't really need Homebridge anymore, running it myself lets me experience the plugin first-hand, and hopefully spot bugs before other users do. UI in port 8581. | <https://homebridge.io> |
+| icloudpd | Keeps a local copy of our iCloud photos. If a session expires, its UI in port 9091 asks for the password and the 2FA code. | <https://github.com/icloud-photos-downloader/icloud_photos_downloader> |
+| Piper | Text-to-speech for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-piper> |
+| Whisper | Speech-to-text for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-faster-whisper> |
+
 ## Rules
 
 - **One folder per service**, with a `compose.yml` inside. Deleting or renaming a folder removes its containers, but not its files in `DATA_DIR`.

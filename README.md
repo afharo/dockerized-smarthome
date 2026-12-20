@@ -6,7 +6,7 @@ This repo is essentially listing all the services I want to run in my smart-home
 
 Listing all the services included so far in the [docker-compose](./docker-compose.yml), a small note of why/what I'm going to use it for, and some installation notes in case any further step is needed.
 
-I'm migrating these services to a new homeserver, one at a time. The ones deployed there from this repo live in [`services/`](./services/README.md). A migrated service stays listed here, but it's tagged with the `migrated` profile in the [docker-compose](./docker-compose.yml), so `docker compose up` no longer starts it, and [`update.sh`](./update.sh) stops and removes its container. To run one here again, remove the profile or run it explicitly (for example, `docker compose up homebridge -d`).
+I'm migrating these services to a new homeserver, one at a time. The [docker-compose](./docker-compose.yml) has the ones still running on the old server, and [`services/`](./services/README.md) the ones already on the new one. When a service is removed from the docker-compose, [`update.sh`](./update.sh) removes its container from the old server.
 
 ### Zigbee2MQTT
 
@@ -64,18 +64,6 @@ And set the environment variables as needed.
 2. Once the container is running, open `http://host:8200` in your browser to set up (or restore) the backups. If restoring a previous backup, make sure the affected service is stopped before restoring the files.
 
 DISCLAIMER: Duplicati dropped support for the architecture `linux/arm/v7` because managing the underlying libraries and dependencies in this architecture was too complex. If running on a Raspberry Pi, make sure it's running a 64-bit OS.
-
-### Homebridge
-
-**URL**: <https://homebridge.io>
-
-**Status:** migrated to the new homeserver (`migrated` profile).
-
-**Why:** I'm the maintainer of a Homebridge plugin ([homebridge-xiaomi-roborock-vacuum](https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum)). Even though I don't really need Homebridge anymore, running it myself lets me experience the plugin first-hand: what works, what doesn't, and hopefully spot bugs before other users do.
-
-**Installation:** Once running, open the UI at `http://your-host:8581/` to create the admin user, install plugins and pair the bridge with HomeKit.
-
-To keep an existing HomeKit pairing, stop the container and restore `./data/homebridge` from the Duplicati backup before the first start (`config.json`, `persist/` and `accessories/` hold the bridge identity and pairings). The official image installs plugins from `./data/homebridge/package.json`, so plugins that were baked into a previous image need reinstalling from the UI.
 
 ### AdGuard Home
 
