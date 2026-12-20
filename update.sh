@@ -48,15 +48,9 @@ if [ "$should_pull" = true ]; then
   docker compose pull
 fi
 
-# Services tagged with the "migrated" profile run on the new homeserver now: stop and remove their containers here
-migrated=$(comm -13 <(docker compose config --services | sort) <(docker compose --profile migrated config --services | sort))
-if [ -n "$migrated" ]; then
-  echo "Removing migrated services:" $migrated
-  docker compose --profile migrated rm -sf $migrated
-fi
-
 echo "Launching updated services"
-docker compose up -d
+# Also removes the containers of the services that are no longer in the docker-compose
+docker compose up -d --remove-orphans
 
 echo "Clean up Docker images and unused resources"
 docker image prune -af
