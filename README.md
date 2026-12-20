@@ -6,7 +6,7 @@ This repo is essentially listing all the services I want to run in my smart-home
 
 Listing all the services included so far in the [docker-compose](./docker-compose.yml), a small note of why/what I'm going to use it for, and some installation notes in case any further step is needed.
 
-I'm migrating these services to a NAS, one at a time. A migrated service stays listed here, but it's tagged with the `migrated` profile in the [docker-compose](./docker-compose.yml), so `docker compose up` no longer starts it, and [`update.sh`](./update.sh) stops and removes its container. To run one here again, remove the profile or run it explicitly (for example, `docker compose up homebridge -d`).
+I'm migrating these services to a new homeserver, one at a time. The ones deployed there from this repo live in [`services/`](./services/README.md). A migrated service stays listed here, but it's tagged with the `migrated` profile in the [docker-compose](./docker-compose.yml), so `docker compose up` no longer starts it, and [`update.sh`](./update.sh) stops and removes its container. To run one here again, remove the profile or run it explicitly (for example, `docker compose up homebridge -d`).
 
 ### Zigbee2MQTT
 
@@ -69,7 +69,7 @@ DISCLAIMER: Duplicati dropped support for the architecture `linux/arm/v7` becaus
 
 **URL**: <https://homebridge.io>
 
-**Status:** migrated to the NAS (`migrated` profile).
+**Status:** migrated to the new homeserver (`migrated` profile).
 
 **Why:** I'm the maintainer of a Homebridge plugin ([homebridge-xiaomi-roborock-vacuum](https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum)). Even though I don't really need Homebridge anymore, running it myself lets me experience the plugin first-hand: what works, what doesn't, and hopefully spot bugs before other users do.
 
@@ -93,7 +93,7 @@ For remote access, I need to use 2 additional services: a Dynamic DNS and a VPN.
 
 **URL:** <https://www.duckdns.org>
 
-**Status:** migrated to the NAS (`migrated` profile).
+**Status:** migrated to the new homeserver (`migrated` profile).
 
 **Why:** We need a service that allows us to have a domain that points to our public IP. Typically, the public IP in our router is not static and rotates from time to time. This service would make sure we can point to a static DNS that translates to the current public IP.
 

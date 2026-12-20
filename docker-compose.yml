@@ -20,7 +20,7 @@ services:
     restart: unless-stopped
     image: homebridge/homebridge:2026-12-19
     profiles:
-      - migrated                                         # Moved to the NAS: not started by `docker compose up`
+      - migrated                                         # Moved to the new homeserver: not started by `docker compose up`
     network_mode: host                                   # Required for HomeKit mDNS discovery
     stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
     environment:
@@ -187,7 +187,7 @@ services:
     image: linuxserver/duckdns:latest
     container_name: duckdns
     profiles:
-      - migrated                                         # Moved to the NAS: not started by `docker compose up`
+      - migrated                                         # Moved to the new homeserver: not started by `docker compose up`
     env_file:
       - ./data/duckdns/duckdns.env
     environment:
