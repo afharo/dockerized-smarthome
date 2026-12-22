@@ -7,7 +7,7 @@
 | Name | Description | URL |
 |------|-------------|-----|
 | Backrest | Backs up the data of all the other services (see [Backups](#backups)). | <https://github.com/garethgeorge/backrest> |
-| Cloudflare Tunnel | Remote access to Home Assistant. Needs `TUNNEL_TOKEN` in `host.env`, from the tunnel's page in Cloudflare's dashboard. Home Assistant rejects requests from a proxy it doesn't trust, so its `configuration.yaml` needs `use_x_forwarded_for: true` and this server's IP in `trusted_proxies`, under `http:`. | <https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/> |
+| Cloudflare Tunnel | Remote access to Home Assistant. Needs `TUNNEL_TOKEN` in `host.env`, from the tunnel's page in Cloudflare's dashboard. Home Assistant rejects requests from a proxy it doesn't trust, so its HTTP settings (in the UI) need X-Forwarded-For turned on and this server's IP as a trusted proxy. | <https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/> |
 | doco-cd | Deploys everything in this folder, including itself. | <https://doco.cd> |
 | Homebridge | I maintain [a Homebridge plugin](https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum). Even though I don't really need Homebridge anymore, running it myself lets me experience the plugin first-hand, and hopefully spot bugs before other users do. UI in port 8581. | <https://homebridge.io> |
 | icloudpd | Keeps a local copy of our iCloud photos. If a session expires, its UI in port 9091 asks for the password and the 2FA code. | <https://github.com/icloud-photos-downloader/icloud_photos_downloader> |
