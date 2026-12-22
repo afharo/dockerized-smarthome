@@ -1,0 +1,41 @@
+services:
+  wireguard:
+    container_name: wireguard
+    restart: unless-stopped
+    image: linuxserver/wireguard:1.0.20260223
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE                                       # Lets it load the wireguard kernel module if the host hasn't
+    # Changing SERVERURL, SERVERPORT, PEERS, PEERDNS, ALLOWEDIPS or PERSISTENTKEEPALIVE_PEERS regenerates the peer configs
+    # (the keys stay), so every client would need its config again.
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - SERVERURL=${WIREGUARD_SERVERURL:?}               # The DuckDNS domain
+      - SERVERPORT=51820
+      - PEERS=1
+      - PEERDNS=auto
+      - INTERNAL_SUBNET=10.13.13.0
+      - ALLOWEDIPS=0.0.0.0/0
+      - PERSISTENTKEEPALIVE_PEERS=1
+      - LOG_CONFS=true
+    volumes:
+      - ${DATA_DIR:?}/wireguard/data:/config             # Server keys and peer configs
+      - /lib/modules:/lib/modules:ro
+    ports:
+      - "51820:51820/udp"
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+    healthcheck:
+      # Without the kernel module, the image waits forever instead of failing
+      test: ["CMD", "wg", "show", "wg0"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"

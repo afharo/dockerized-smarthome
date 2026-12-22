@@ -56,24 +56,6 @@ These services are still in the [docker-compose](./docker-compose.yml), and run 
 
 **Installation:** Once running, set the router to the IP of the host running this service.
 
-### VPN: WireGuard
-
-**URL:** <https://www.wireguard.com>
-
-**Why:** I may need remote access to the system from time to time in case something doesn't work as expected. I've read that WireGuard is better than OpenVPN, and much simpler to use, so I looked no more.
-
-**Installation:** Copy the [wireguard.base.env](./data/wireguard/wireguard.base.env) to `./data/wireguard/wireguard.env`
-
-```bash
-cp ./data/wireguard/wireguard.base.env ./data/wireguard/wireguard.env
-```
-
-And set the environment variables as needed. Documentation on the settings of this service can be found in the official README: <https://github.com/linuxserver/docker-wireguard>
-
-Typically, it's just about updating the `SERVERURL` to match the domain obtained from DuckDNS.
-
-:warning: Remember to enable port forwarding to 51820/udp in the router.
-
 ### Duplicati
 
 **URL:** <https://www.duplicati.com>
