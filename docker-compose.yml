@@ -111,19 +111,6 @@ services:
         max-file: "1"
 
   # Cloudflare Tunnel
-  cloudflare-tunnel:
-    image: cloudflare/cloudflared:2026.12.2
-    container_name: cloudflare-tunnel
-    command: tunnel --no-autoupdate run # Command to start the Cloudflare tunnel
-    env_file:
-      - data/cloudflare-tunnel/cloudflare-tunnel.env
-    restart: unless-stopped
-    network_mode: host
-    logging:
-      driver: json-file
-      options:
-        max-size: "10mb"
-        max-file: "1"
   ##############################################################
   # AdBlocker                                                  #
   ##############################################################
