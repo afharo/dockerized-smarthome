@@ -49,24 +49,6 @@ services:
         max-size: "10mb"
         max-file: "1"
 
-  homeassistant:
-    container_name: homeassistant
-    restart: unless-stopped
-    image: "homeassistant/home-assistant:2026.12.3"
-    stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
-    volumes:
-      - ./data/homeassistant:/config
-      - ./data/media:/media                              # Persist any files uploaded to "My media"
-      - /etc/localtime:/etc/localtime:ro
-      - /run/dbus:/run/dbus:ro                           # Necessary for the Bluetooth integration
-    privileged: true
-    network_mode: host
-    logging:
-      driver: json-file
-      options:
-        max-size: "10mb"
-        max-file: "1"
-
   duplicati:
     container_name: duplicati
     restart: unless-stopped
