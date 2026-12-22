@@ -8,25 +8,6 @@ Listing all the services included so far in the [docker-compose](./docker-compos
 
 I'm migrating these services to a new homeserver, one at a time. The [docker-compose](./docker-compose.yml) has the ones still running on the old server, and [`services/`](./services/README.md) the ones already on the new one. When a service is removed from the docker-compose, [`update.sh`](./update.sh) removes its container from the old server.
 
-### Zigbee2MQTT
-
-**URL:** <https://www.zigbee2mqtt.io/>
-
-**Why:** So far I've been a HomeKit hard user, and I'm looking forward to Matter and Thread will keep making life easier and cheaper for me.
-
-However, there is a moment in the HomeKit user where you wonder _what if there was a communication layer that is more or less standard, so
-I can rely on different brands and vendors without buying hubs for each one of them?_.
-
-It looks like Z2M is the answer for Zigbee-based devices.
-
-**Installation:** Copy the [configuration.base.yaml](./data/zigbee2mqtt/configuration.base.yaml) to `data/zigbee2mqtt/configuration.yaml`
-
-```bash
-cp data/zigbee2mqtt/configuration.base.yaml data/zigbee2mqtt/configuration.yaml
-```
-
-:warning: Make sure the `ttyUSB0` still matches the name associated with your Zigbee dongle (`sudo dmesg` can help with figuring it out). This check needs to happen in `configuration.yaml` and `docker-compose.yml`.
-
 ### Home Assistant
 
 **URL:** <https://www.home-assistant.io/>

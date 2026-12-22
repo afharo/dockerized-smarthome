@@ -15,26 +15,6 @@ services:
         max-size: "10mb"
         max-file: "1"
 
-  zigbee2mqtt:
-    container_name: zigbee2mqtt
-    restart: unless-stopped
-    image: koenkk/zigbee2mqtt:2.14.4
-    stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
-    volumes:
-      - ./data/zigbee2mqtt:/app/data
-      - /run/udev:/run/udev:ro
-    ports:
-      - "8080:8080"
-    environment:
-      - TZ=Europe/Madrid
-    devices:
-      - /dev/ttyUSB0:/dev/ttyUSB0
-    logging:
-      driver: json-file
-      options:
-        max-size: "10mb"
-        max-file: "1"
-
   esphome:
     container_name: esphome
     restart: unless-stopped
