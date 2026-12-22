@@ -1,0 +1,28 @@
+services:
+  zigbee2mqtt:
+    container_name: zigbee2mqtt
+    restart: unless-stopped
+    image: koenkk/zigbee2mqtt:2.14.4
+    stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
+    volumes:
+      - ${DATA_DIR:?}/zigbee2mqtt/data:/app/data         # configuration.yaml, database.db, coordinator backup
+      - /run/udev:/run/udev:ro
+    ports:
+      - "8080:8080"
+    environment:
+      - TZ=Europe/Madrid
+    devices:
+      - ${ZIGBEE_ADAPTER:?}:/dev/ttyUSB0                 # The dongle's /dev/serial/by-id/ path; it's still /dev/ttyUSB0 inside
+    extra_hosts:
+      - mqtt:host-gateway                                # mqtt://mqtt reaches services/mosquitto through the server's port 1883
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8080 || exit 1"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"

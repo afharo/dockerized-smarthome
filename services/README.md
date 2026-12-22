@@ -13,6 +13,7 @@
 | Mosquitto | MQTT broker for Zigbee2MQTT and Home Assistant. Anonymous, as before, so clients connect without a login. Port 1883. | <https://mosquitto.org> |
 | Piper | Text-to-speech for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-piper> |
 | Whisper | Speech-to-text for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-faster-whisper> |
+| Zigbee2MQTT | Connects the Zigbee devices to Home Assistant through Mosquitto. Needs `ZIGBEE_ADAPTER` in `host.env`: the dongle's path in `/dev/serial/by-id/`. For a new install, start from [`configuration.base.yaml`](./zigbee2mqtt/configuration.base.yaml). UI in port 8080. | <https://www.zigbee2mqtt.io> |
 
 ## Rules
 
