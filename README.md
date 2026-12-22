@@ -14,6 +14,8 @@ I'm migrating these services to a new homeserver, one at a time. The [docker-com
 
 **Why:** Home Assistant is the most powerful platform for managing your smart home. Such power comes at the cost of a steep learning curve, but it's worth it, and you can go at your own pace. It's very addicting, and it'll organically grow on you. Trying this service out was the best thing I could have done for my smart home.
 
+The new homeserver runs it as Home Assistant OS in a virtual machine, so there's no container for it in this repo.
+
 ### Matter Server
 
 **URL:** <https://github.com/matter-js/matterjs-server>
