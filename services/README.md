@@ -6,6 +6,7 @@
 
 | Name | Description | URL |
 |------|-------------|-----|
+| AdGuard Home | Blocks ads and trackers for the whole network, as its DNS server: the router hands out this server's IP as DNS. Needs `SERVER_IP` in `host.env`: the server's LAN IP, because the server's own DNS cache already uses port 53 on localhost. UI in port 3000. | <https://github.com/AdguardTeam/AdGuardHome> |
 | Backrest | Backs up the data of all the other services (see [Backups](#backups)). | <https://github.com/garethgeorge/backrest> |
 | Cloudflare Tunnel | Remote access to Home Assistant. Needs `TUNNEL_TOKEN` in `host.env`, from the tunnel's page in Cloudflare's dashboard. Home Assistant rejects requests from a proxy it doesn't trust, so its HTTP settings (in the UI) need X-Forwarded-For turned on and this server's IP as a trusted proxy, written with its mask (`<ip>/32`): without it, the setting isn't saved. | <https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/> |
 | doco-cd | Deploys everything in this folder, including itself. | <https://doco.cd> |

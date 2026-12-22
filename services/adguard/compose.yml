@@ -1,0 +1,26 @@
+services:
+  adguard:
+    container_name: adguard
+    restart: unless-stopped
+    image: adguard/adguardhome:v1.0.3
+    stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
+    volumes:
+      - ${DATA_DIR:?}/adguard/data:/opt/adguardhome/work     # Query log, statistics, filter lists
+      - ${DATA_DIR:?}/adguard/config:/opt/adguardhome/conf   # AdGuardHome.yaml: settings, clients, login
+    ports:
+      # DNS only on the server's LAN IP: the server's own DNS cache already listens on port 53 on localhost
+      - "${SERVER_IP:?}:53:53/tcp"
+      - "${SERVER_IP:?}:53:53/udp"
+      - "3000:3000/tcp"                                  # UI
+    healthcheck:
+      # AdGuard answers localhost itself, so an internet outage doesn't mark it unhealthy (and restart it)
+      test: ["CMD", "nslookup", "localhost", "127.0.0.1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"
