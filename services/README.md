@@ -13,6 +13,7 @@
 | icloudpd | Keeps a local copy of our iCloud photos. If a session expires, its UI in port 9091 asks for the password and the 2FA code. | <https://github.com/icloud-photos-downloader/icloud_photos_downloader> |
 | Mosquitto | MQTT broker for Zigbee2MQTT and Home Assistant. Anonymous, as before, so clients connect without a login. Port 1883. | <https://mosquitto.org> |
 | Piper | Text-to-speech for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-piper> |
+| WireGuard | VPN, to reach the home network from anywhere. Needs `WIREGUARD_SERVERURL` in `host.env` (the DuckDNS domain), and the router forwarding 51820/udp to this server. The peer configs (and their QR codes, in the log) are in its data folder. | <https://www.wireguard.com> |
 | Whisper | Speech-to-text for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-faster-whisper> |
 | Zigbee2MQTT | Connects the Zigbee devices to Home Assistant through Mosquitto. Needs `ZIGBEE_ADAPTER` in `host.env`: the dongle's path in `/dev/serial/by-id/`. For a new install, start from [`configuration.base.yaml`](./zigbee2mqtt/configuration.base.yaml). UI in port 8080. | <https://www.zigbee2mqtt.io> |
 
