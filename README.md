@@ -27,12 +27,6 @@ cp data/zigbee2mqtt/configuration.base.yaml data/zigbee2mqtt/configuration.yaml
 
 :warning: Make sure the `ttyUSB0` still matches the name associated with your Zigbee dongle (`sudo dmesg` can help with figuring it out). This check needs to happen in `configuration.yaml` and `docker-compose.yml`.
 
-### Mosquitto
-
-**URL:** <https://mosquitto.org>
-
-**Why:** Simply because I need an MQTT server for Zigbee2MQTT and it's the suggested one by Zigbee2MQTT docs.
-
 ### Home Assistant
 
 **URL:** <https://www.home-assistant.io/>
