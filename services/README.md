@@ -16,6 +16,8 @@
 | Whisper | Speech-to-text for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-faster-whisper> |
 | Zigbee2MQTT | Connects the Zigbee devices to Home Assistant through Mosquitto. Needs `ZIGBEE_ADAPTER` in `host.env`: the dongle's path in `/dev/serial/by-id/`. For a new install, start from [`configuration.base.yaml`](./zigbee2mqtt/configuration.base.yaml). UI in port 8080. | <https://www.zigbee2mqtt.io> |
 
+**Not in this folder:** Home Assistant runs on the same server as Home Assistant OS in a virtual machine, with the Matter Server and ESPHome as its apps. Its HTTP settings trust this server as a proxy for Cloudflare Tunnel. DuckDNS is updated by the server itself.
+
 ## Rules
 
 - **One folder per service**, with a `compose.yml` inside. Deleting or renaming a folder removes its containers, but not its files in `DATA_DIR`.
