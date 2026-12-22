@@ -15,22 +15,6 @@ services:
         max-size: "10mb"
         max-file: "1"
 
-  esphome:
-    container_name: esphome
-    restart: unless-stopped
-    image: ghcr.io/esphome/esphome:2026.12.2
-    stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
-    volumes:
-      - ./data/esphome/config:/config
-      - /etc/localtime:/etc/localtime:ro
-    privileged: true
-    network_mode: host
-    logging:
-      driver: json-file
-      options:
-        max-size: "10mb"
-        max-file: "1"
-
   duplicati:
     container_name: duplicati
     restart: unless-stopped
