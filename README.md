@@ -1,28 +1,78 @@
 # Dockerized Smarthome
 
-This repo is essentially listing all the services I want to run in my smart-home server in a docker-compose format.
+This repo is essentially listing all the services I run in my smart home, a small note of why/what I use them for, and some installation notes in case any further step is needed.
 
-## Services
+I'm migrating these services from an old server to a new homeserver, one at a time. On the new one, they run in two places: Docker services deployed by doco-cd, and a Home Assistant OS virtual machine. The rest still runs on the old server.
 
-Listing all the services included so far in the [docker-compose](./docker-compose.yml), a small note of why/what I'm going to use it for, and some installation notes in case any further step is needed.
+## New homeserver
 
-I'm migrating these services to a new homeserver, one at a time. The [docker-compose](./docker-compose.yml) has the ones still running on the old server, and [`services/`](./services/README.md) the ones already on the new one. When a service is removed from the docker-compose, [`update.sh`](./update.sh) removes its container from the old server.
+### Docker services
 
-### Home Assistant
+Each folder in [`services/`](./services/README.md) is a Compose project, and [doco-cd](https://doco.cd) deploys them when a PR is merged to `main`: updating, adding or removing a service is just a PR. [Its README](./services/README.md) lists the services and explains how to set up the server from scratch.
+
+### Home Assistant OS
+
+Home Assistant runs as Home Assistant OS in a virtual machine on the same server, so there's no container for it in this repo. It reaches the Docker services over the network (MQTT, Whisper, Piper), and Cloudflare Tunnel gives remote access to it.
+
+#### Home Assistant
 
 **URL:** <https://www.home-assistant.io/>
 
 **Why:** Home Assistant is the most powerful platform for managing your smart home. Such power comes at the cost of a steep learning curve, but it's worth it, and you can go at your own pace. It's very addicting, and it'll organically grow on you. Trying this service out was the best thing I could have done for my smart home.
 
-The new homeserver runs it as Home Assistant OS in a virtual machine, so there's no container for it in this repo.
-
-### Matter Server
+#### Matter Server
 
 **URL:** <https://github.com/matter-js/matterjs-server>
 
 **Why:** Needed by Home Assistant to support Matter devices ([docs](https://www.home-assistant.io/integrations/matter)).
 
-It now runs as an app inside Home Assistant OS, so there's no container for it in this repo.
+It runs as an app inside Home Assistant OS.
+
+#### ESPHome
+
+**URL:** <https://esphome.io>
+
+**Why:** To build and update the firmware of my ESP32 devices, like the Bluetooth proxy that gives Home Assistant Bluetooth.
+
+It runs as an app inside Home Assistant OS.
+
+### Dynamic DNS: DuckDNS
+
+**URL:** <https://www.duckdns.org>
+
+**Why:** We need a service that allows us to have a domain that points to our public IP. Typically, the public IP in our router is not static and rotates from time to time. This service would make sure we can point to a static DNS that translates to the current public IP.
+
+The new homeserver keeps it updated natively, so there's no container for it in this repo.
+
+## Old server
+
+These services are still in the [docker-compose](./docker-compose.yml), and run on the old server until they move. When a service is removed from the docker-compose, [`update.sh`](./update.sh) removes its container from the old server.
+
+### AdGuard Home
+
+**URL**: <https://github.com/AdguardTeam/AdGuardHome>
+
+**Why:** Free local DNS-based ad-blocker that I can set at the router level. Do I need to explain why?
+
+**Installation:** Once running, set the router to the IP of the host running this service.
+
+### VPN: WireGuard
+
+**URL:** <https://www.wireguard.com>
+
+**Why:** I may need remote access to the system from time to time in case something doesn't work as expected. I've read that WireGuard is better than OpenVPN, and much simpler to use, so I looked no more.
+
+**Installation:** Copy the [wireguard.base.env](./data/wireguard/wireguard.base.env) to `./data/wireguard/wireguard.env`
+
+```bash
+cp ./data/wireguard/wireguard.base.env ./data/wireguard/wireguard.env
+```
+
+And set the environment variables as needed. Documentation on the settings of this service can be found in the official README: <https://github.com/linuxserver/docker-wireguard>
+
+Typically, it's just about updating the `SERVERURL` to match the domain obtained from DuckDNS.
+
+:warning: Remember to enable port forwarding to 51820/udp in the router.
 
 ### Duplicati
 
@@ -44,43 +94,7 @@ And set the environment variables as needed.
 
 DISCLAIMER: Duplicati dropped support for the architecture `linux/arm/v7` because managing the underlying libraries and dependencies in this architecture was too complex. If running on a Raspberry Pi, make sure it's running a 64-bit OS.
 
-### AdGuard Home
-
-**URL**: <https://github.com/AdguardTeam/AdGuardHome>
-
-**Why:** Free local DNS-based ad-blocker that I can set at the router level. Do I need to explain why?
-
-**Installation:** Once running, set the router to the IP of the host running this service.
-
-### Remote Access
-
-For remote access, I need to use 2 additional services: a Dynamic DNS and a VPN.
-
-#### Dynamic DNS: DuckDNS
-
-**URL:** <https://www.duckdns.org>
-
-**Why:** We need a service that allows us to have a domain that points to our public IP. Typically, the public IP in our router is not static and rotates from time to time. This service would make sure we can point to a static DNS that translates to the current public IP.
-
-The new homeserver keeps it updated natively, so there's no container for it in this repo.
-
-#### VPN: WireGuard
-
-**URL:** <https://www.wireguard.com>
-
-**Why:** I may need remote access to the system from time to time in case something doesn't work as expected. I've read that WireGuard is better than OpenVPN, and much simpler to use, so I looked no more.
-
-**Installation:** Copy the [wireguard.base.env](./data/wireguard/wireguard.base.env) to `./data/wireguard/wireguard.env`
-
-```bash
-cp ./data/wireguard/wireguard.base.env ./data/wireguard/wireguard.env
-```
-
-And set the environment variables as needed. Documentation on the settings of this service can be found in the official README: <https://github.com/linuxserver/docker-wireguard>
-
-Typically, it's just about updating the `SERVERURL` to match the domain obtained from DuckDNS.
-
-:warning: Remember to enable port forwarding to 51820/udp in the router.
+It retires with the old server: on the new one, Backrest backs up the services' data (see [Backups](./services/README.md#backups)).
 
 ### Hotspot
 
