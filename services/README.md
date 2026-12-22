@@ -10,6 +10,7 @@
 | doco-cd | Deploys everything in this folder, including itself. | <https://doco.cd> |
 | Homebridge | I maintain [a Homebridge plugin](https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum). Even though I don't really need Homebridge anymore, running it myself lets me experience the plugin first-hand, and hopefully spot bugs before other users do. UI in port 8581. | <https://homebridge.io> |
 | icloudpd | Keeps a local copy of our iCloud photos. If a session expires, its UI in port 9091 asks for the password and the 2FA code. | <https://github.com/icloud-photos-downloader/icloud_photos_downloader> |
+| Mosquitto | MQTT broker for Zigbee2MQTT and Home Assistant. Anonymous, as before, so clients connect without a login. Port 1883. | <https://mosquitto.org> |
 | Piper | Text-to-speech for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-piper> |
 | Whisper | Speech-to-text for Home Assistant's voice assistant. | <https://github.com/rhasspy/wyoming-faster-whisper> |
 

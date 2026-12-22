@@ -15,23 +15,6 @@ services:
         max-size: "10mb"
         max-file: "1"
 
-  mqtt:
-    container_name: mqtt
-    restart: unless-stopped
-    image: eclipse-mosquitto:2.0.23
-    volumes:
-      - "./data/mosquitto:/mosquitto"
-    ports:
-      - "1883:1883"
-      - "9001:9001"
-    command: "mosquitto -c /mosquitto-no-auth.conf"
-    stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
-    logging:
-      driver: json-file
-      options:
-        max-size: "10mb"
-        max-file: "1"
-
   zigbee2mqtt:
     container_name: zigbee2mqtt
     restart: unless-stopped
