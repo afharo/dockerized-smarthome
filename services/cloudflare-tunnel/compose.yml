@@ -1,0 +1,20 @@
+services:
+  cloudflare-tunnel:
+    container_name: cloudflare-tunnel
+    restart: unless-stopped
+    image: cloudflare/cloudflared:2026.12.2
+    command: tunnel --no-autoupdate --metrics 127.0.0.1:20241 run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:?}                   # From the tunnel's page in Cloudflare's dashboard
+    network_mode: host                                   # Hostnames pointing to localhost:<port> reach this server's services
+    healthcheck:
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "127.0.0.1:20241", "ready"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"
