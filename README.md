@@ -22,6 +22,8 @@ The new homeserver runs it as Home Assistant OS in a virtual machine, so there's
 
 **Why:** Needed by Home Assistant to support Matter devices ([docs](https://www.home-assistant.io/integrations/matter)).
 
+It now runs as an app inside Home Assistant OS, so there's no container for it in this repo.
+
 ### Duplicati
 
 **URL:** <https://www.duplicati.com>

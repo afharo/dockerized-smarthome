@@ -31,24 +31,6 @@ services:
         max-size: "10mb"
         max-file: "1"
 
-  matter-server:
-    image: ghcr.io/matter-js/matterjs-server:1.6.2
-    container_name: matter-server
-    restart: unless-stopped
-    stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
-    network_mode: host                                   # Required for mDNS to work correctly
-    security_opt:
-      - apparmor:unconfined                              # Needed for Bluetooth via dbus
-    volumes:
-      # Create an .env file that sets the USERDIR environment variable.
-      - ./data/matter-server/:/data/
-      - /run/dbus:/run/dbus:ro                           # Needed for Bluetooth
-    logging:
-      driver: json-file
-      options:
-        max-size: "10mb"
-        max-file: "1"
-
   duplicati:
     container_name: duplicati
     restart: unless-stopped
