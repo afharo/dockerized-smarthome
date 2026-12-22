@@ -1,7 +1,7 @@
 services:
   doco-cd:
     # No container_name or ports: it lets doco-cd start the new version next to the old one when updating itself
-    image: ghcr.io/kimdre/doco-cd:0.143.0
+    image: ghcr.io/kimdre/doco-cd:0.144.0
     restart: unless-stopped
     environment:
       TZ: Europe/Madrid
