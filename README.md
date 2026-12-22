@@ -24,6 +24,14 @@ The new homeserver runs it as Home Assistant OS in a virtual machine, so there's
 
 It now runs as an app inside Home Assistant OS, so there's no container for it in this repo.
 
+### ESPHome
+
+**URL:** <https://esphome.io>
+
+**Why:** To build and update the firmware of my ESP32 devices, like the Bluetooth proxy that gives Home Assistant Bluetooth.
+
+It also runs as an app inside Home Assistant OS, so there's no container for it in this repo.
+
 ### Duplicati
 
 **URL:** <https://www.duplicati.com>
