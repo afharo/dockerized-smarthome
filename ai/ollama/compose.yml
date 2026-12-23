@@ -8,7 +8,7 @@ services:
       - OLLAMA_MAX_LOADED_MODELS=1                       # The memory fits one model at a time
       - OLLAMA_NUM_PARALLEL=1                            # Requests wait in a queue: each one gets the whole CPU
       - OLLAMA_KEEP_ALIVE=-1                             # Keep the model loaded between jobs: loading it again takes a while
-      - OLLAMA_CONTEXT_LENGTH=8192                       # Home Assistant's prompts list the exposed entities
+      - OLLAMA_CONTEXT_LENGTH=32768                      # Costs about 1 GB, and time only when it fills up: web pages and long conversations fit
     volumes:
       - ${DATA_DIR:?}/ollama/data:/root/.ollama          # Downloaded models
     ports:

@@ -27,7 +27,7 @@ In Home Assistant, add the Ollama integration with this server's address (`http:
 
 ## Web search
 
-Search results and pages are added to the prompt, so each one adds a minute or two: results are cut to 5 short snippets, and pages to 4,000 characters.
+Search results and pages are added to the prompt: a search adds under a minute, and each page 2–3 minutes. Results are cut to 5 short snippets, and pages to 12,000 characters, menus included.
 
 In Home Assistant:
 
