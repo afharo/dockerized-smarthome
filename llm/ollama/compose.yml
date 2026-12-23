@@ -1,0 +1,26 @@
+services:
+  ollama:
+    container_name: ollama
+    restart: unless-stopped
+    image: ollama/ollama:0.40.25
+    environment:
+      - TZ=Europe/Madrid
+      - OLLAMA_MAX_LOADED_MODELS=1                       # The memory fits one model at a time
+      - OLLAMA_NUM_PARALLEL=1                            # Requests wait in a queue: each one gets the whole CPU
+      - OLLAMA_KEEP_ALIVE=-1                             # Keep the model loaded between jobs: loading it again takes a while
+      - OLLAMA_CONTEXT_LENGTH=8192                       # Home Assistant's prompts list the exposed entities
+    volumes:
+      - ${DATA_DIR:?}/ollama/data:/root/.ollama          # Downloaded models
+    ports:
+      - "11434:11434"                                    # API, for the local network only: it has no login
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"
