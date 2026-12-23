@@ -49,4 +49,4 @@ The homeserver keeps it updated natively, so there's no container for it in this
 
 ## AI server
 
-The AI server runs [Ollama](https://ollama.com), a local LLM for Home Assistant's AI tasks and other background jobs. It has its own doco-cd, which deploys the folders in [`ai/`](./ai/README.md) the same way. [Its README](./ai/README.md) explains what to expect from it and how to set it up.
+The AI server runs [Ollama](https://ollama.com), a local LLM for Home Assistant's AI tasks and other background jobs, with web search and page reading as tools. It has its own doco-cd, which deploys the folders in [`ai/`](./ai/README.md) the same way. [Its README](./ai/README.md) explains what to expect from it and how to set it up.
