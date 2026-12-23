@@ -48,14 +48,6 @@ The new homeserver keeps it updated natively, so there's no container for it in 
 
 These services are still in the [docker-compose](./docker-compose.yml), and run on the old server until they move. When a service is removed from the docker-compose, [`update.sh`](./update.sh) removes its container from the old server.
 
-### AdGuard Home
-
-**URL**: <https://github.com/AdguardTeam/AdGuardHome>
-
-**Why:** Free local DNS-based ad-blocker that I can set at the router level. Do I need to explain why?
-
-**Installation:** Once running, set the router to the IP of the host running this service.
-
 ### Duplicati
 
 **URL:** <https://www.duplicati.com>
