@@ -2,9 +2,9 @@
 
 This repo is essentially listing all the services I run in my smart home, a small note of why/what I use them for, and some installation notes in case any further step is needed.
 
-I'm migrating these services from an old server to a new homeserver, one at a time. On the new one, they run in two places: Docker services deployed by doco-cd, and a Home Assistant OS virtual machine. The rest still runs on the old server.
+They run on my homeserver, in two places: Docker services deployed by doco-cd, and a Home Assistant OS virtual machine.
 
-## New homeserver
+## Homeserver
 
 ### Docker services
 
@@ -42,24 +42,4 @@ It runs as an app inside Home Assistant OS.
 
 **Why:** We need a service that allows us to have a domain that points to our public IP. Typically, the public IP in our router is not static and rotates from time to time. This service would make sure we can point to a static DNS that translates to the current public IP.
 
-The new homeserver keeps it updated natively, so there's no container for it in this repo.
-
-## Old server
-
-These services are still in the [docker-compose](./docker-compose.yml), and run on the old server until they move. When a service is removed from the docker-compose, [`update.sh`](./update.sh) removes its container from the old server.
-
-### Hotspot
-
-I'm using a hotspot service so my RPi can expose a Wi-Fi AP that I can connect to when I need to take it to a place with no internet.
-
-I'm leveraging the `profiles` feature of docker-compose to avoid running this image all the time. To enable it, I need to run either:
-
-```bash
-docker-compose up hotspot -d
-```
-
-or
-
-```bash
-docker-compose --profile no-network up -d
-```
+The homeserver keeps it updated natively, so there's no container for it in this repo.
