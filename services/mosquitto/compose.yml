@@ -3,7 +3,7 @@ services:
     container_name: mosquitto
     restart: unless-stopped
     image: eclipse-mosquitto:2.0.23
-    # Anonymous and without persistence, as on the old server: clients connect without a login,
+    # Anonymous and without persistence: clients connect without a login,
     # and nothing is written to disk, so there's no data folder.
     command: mosquitto -c /mosquitto-no-auth.conf
     ports:
