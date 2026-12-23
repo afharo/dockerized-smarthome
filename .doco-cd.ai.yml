@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+# Deploys every folder in `ai/` to the AI server, whose doco-cd polls with `target: ai` (see ai/README.md)
+working_dir: ai
+env_files:
+  - /config/host.env                                     # Lives only on the server
+auto_discovery:
+  enabled: true
+  depth: 1
+  delete: true                                           # Deleting a folder removes its containers (the files in DATA_DIR are kept)

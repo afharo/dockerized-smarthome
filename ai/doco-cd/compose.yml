@@ -1,0 +1,30 @@
+services:
+  doco-cd:
+    # No container_name or ports: it lets doco-cd start the new version next to the old one when updating itself
+    image: ghcr.io/kimdre/doco-cd:0.144.0
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Madrid
+      SELF_UPDATE_ENABLED: "true"
+      POLL_CONFIG: |
+        - url: https://github.com/afharo/dockerized-smarthome.git
+          reference: main
+          interval: 300
+          target: ai                                     # Deploys .doco-cd.ai.yml, not the homeserver's .doco-cd.yml
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/data                                       # Copies of this repo
+      - ${DATA_DIR:?}/doco-cd:/config:ro                 # host.env
+    healthcheck:                                         # Runs the image's built-in check. A new version is only kept if it passes
+      start_period: 15s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"
+
+volumes:
+  data:
