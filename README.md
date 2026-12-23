@@ -2,7 +2,10 @@
 
 This repo is essentially listing all the services I run in my smart home, a small note of why/what I use them for, and some installation notes in case any further step is needed.
 
-They run on my homeserver, in two places: Docker services deployed by doco-cd, and a Home Assistant OS virtual machine. The old server runs a local LLM for background work.
+They run on two servers:
+
+- **[Homeserver](#homeserver)**: the smart home, as Docker services deployed by doco-cd and a Home Assistant OS virtual machine.
+- **[AI server](#ai-server)**: a local LLM for background work.
 
 ## Homeserver
 
@@ -44,6 +47,6 @@ It runs as an app inside Home Assistant OS.
 
 The homeserver keeps it updated natively, so there's no container for it in this repo.
 
-## LLM server
+## AI server
 
-The old server runs [Ollama](https://ollama.com), a local LLM for Home Assistant's AI tasks and other background jobs. It has its own doco-cd, which deploys the folders in [`llm/`](./llm/README.md) the same way. [Its README](./llm/README.md) explains what to expect from it and how to set it up.
+The AI server runs [Ollama](https://ollama.com), a local LLM for Home Assistant's AI tasks and other background jobs. It has its own doco-cd, which deploys the folders in [`ai/`](./ai/README.md) the same way. [Its README](./ai/README.md) explains what to expect from it and how to set it up.

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
-# Deploys every folder in `llm/` to the LLM server, whose doco-cd polls with `target: llm` (see llm/README.md)
-working_dir: llm
+# Deploys every folder in `ai/` to the AI server, whose doco-cd polls with `target: ai` (see ai/README.md)
+working_dir: ai
 env_files:
   - /config/host.env                                     # Lives only on the server
 auto_discovery:

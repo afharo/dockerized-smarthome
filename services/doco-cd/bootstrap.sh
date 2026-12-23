@@ -1,7 +1,7 @@
 #! /bin/sh
 # Creates the doco-cd container on the server. Run it once; from then on, doco-cd updates itself from this repo.
 # Usage: ./bootstrap.sh /absolute/path/to/data-dir [target]
-# With a target, it deploys .doco-cd.<target>.yml instead of .doco-cd.yml (the LLM server uses `llm`).
+# With a target, it deploys .doco-cd.<target>.yml instead of .doco-cd.yml (the AI server uses `ai`).
 
 set -eu
 
