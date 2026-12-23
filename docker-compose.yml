@@ -14,27 +14,3 @@ services:
       options:
         max-size: "10mb"
         max-file: "1"
-
-  duplicati:
-    container_name: duplicati
-    restart: unless-stopped
-    image: linuxserver/duplicati:2.4.1
-    stop_grace_period: 60s                               # Attempt graceful stop to avoid DB corruption
-    environment:
-      - PUID=0 # run "id $USER" to fetch these (using root because some containers like homeassistant are privileged and write as root)
-      - PGID=0
-      - TZ=Europe/Madrid
-      - CLI_ARGS= #optional
-    env_file:
-      - ./data/duplicati/duplicati.env
-    volumes:
-      - ./data/duplicati:/config
-      - ./BACKUPS:/backups
-      - ./data:/source
-    ports:
-      - "8200:8200"
-    logging:
-      driver: json-file
-      options:
-        max-size: "10mb"
-        max-file: "1"
