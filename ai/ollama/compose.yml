@@ -2,7 +2,7 @@ services:
   ollama:
     container_name: ollama
     restart: unless-stopped
-    image: ollama/ollama:0.40.25
+    image: ollama/ollama:0.40.26
     environment:
       - TZ=Europe/Madrid
       - OLLAMA_MAX_LOADED_MODELS=1                       # The memory fits one model at a time
