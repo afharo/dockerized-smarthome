@@ -13,8 +13,9 @@ services:
       - "${SERVER_IP:?}:53:53/udp"
       - "3000:3000/tcp"                                  # UI
     healthcheck:
+      # eth0: after a failed port bind, Docker 29 can start the container without its network (moby/moby#53928).
       # AdGuard answers localhost itself, so an internet outage doesn't mark it unhealthy (and restart it)
-      test: ["CMD", "nslookup", "localhost", "127.0.0.1"]
+      test: ["CMD-SHELL", "grep -q eth0: /proc/net/dev && nslookup localhost 127.0.0.1"]
       interval: 30s
       timeout: 10s
       retries: 3
