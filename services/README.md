@@ -36,7 +36,14 @@
 
    Back this file up: it's not in git.
 
-2. Copy [`bootstrap.sh`](./doco-cd/bootstrap.sh) and [`compose.yml`](./doco-cd/compose.yml) to the same folder on the server, and run:
+2. Let Docker publish AdGuard's ports before the server gets its IP at boot. Otherwise, AdGuard can end up running without a network until its container is recreated ([moby/moby#53928](https://github.com/moby/moby/issues/53928)). The IP must be a fixed one: if it changes, Docker keeps listening on the old one without failing.
+
+   ```bash
+   echo 'net.ipv4.ip_nonlocal_bind=1' | sudo tee /etc/sysctl.d/99-docker-bind.conf
+   sudo sysctl -p /etc/sysctl.d/99-docker-bind.conf
+   ```
+
+3. Copy [`bootstrap.sh`](./doco-cd/bootstrap.sh) and [`compose.yml`](./doco-cd/compose.yml) to the same folder on the server, and run:
 
    ```bash
    sudo sh bootstrap.sh /absolute/path/to/data-dir
