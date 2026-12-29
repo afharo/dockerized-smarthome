@@ -3,7 +3,7 @@ services:
     container_name: icloudpd
     restart: unless-stopped
     # Read the release notes before updating: some versions change which photos --auto-delete and --prune-orphans remove
-    image: icloudpd/icloudpd:1.37.0
+    image: icloudpd/icloudpd:1.37.1
     user: "1000:10"
     environment:
       - TZ=Europe/Madrid
