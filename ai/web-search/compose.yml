@@ -29,7 +29,7 @@ services:
   mcp-searxng:
     container_name: mcp-searxng
     restart: unless-stopped
-    image: isokoliuk/mcp-searxng:2.15.1
+    image: isokoliuk/mcp-searxng:2.16.0
     environment:
       - TZ=Europe/Madrid
       - SEARXNG_URL=http://searxng:8080
